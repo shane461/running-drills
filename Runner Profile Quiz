@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Kind of Runner Are You? | Active Edge</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --teal-light: #14b8a6;
+            --teal-bg: #f0fdfa;
+            --teal-border: #ccfbf1;
+            --bg: #ffffff;
+            --bg-subtle: #f8fafb;
+            --border: #e8ecef;
+            --border-light: #f1f3f5;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-muted: #999999;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-subtle);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .logo {
+            display: inline-block;
+            font-family: 'Sora', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 28px;
+            padding: 6px 14px;
+            border: 1px solid var(--teal-border);
+            border-radius: 4px;
+            background: var(--teal-bg);
+        }
+
+        .header h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+            line-height: 1.15;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .progress-container { margin-bottom: 36px; }
+
+        .progress-bar {
+            height: 3px;
+            background: var(--border-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .question-number {
+            font-family: 'Sora', sans-serif;
+            color: var(--teal);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .question {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.45;
+            letter-spacing: -0.3px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .option:hover {
+            background: var(--bg-subtle);
+            border-color: #d0d5da;
+        }
+
+        .option.selected {
+            background: var(--teal-bg);
+            border-color: var(--teal);
+        }
+
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .option.selected .option-letter {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #fff;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            padding-top: 2px;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .option.selected .option-text {
+            color: var(--text-primary);
+        }
+
+        .btn {
+            font-family: 'Sora', sans-serif;
+            background: var(--teal);
+            color: #fff;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 28px;
+            display: block;
+            width: 100%;
+            text-decoration: none;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover { background: var(--teal-dark); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* Intro */
+        .intro-screen { text-align: center; }
+
+        .intro-screen h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .intro-screen p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .intro-features {
+            text-align: left;
+            margin-bottom: 32px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+
+        .intro-feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .intro-feature:last-child { border-bottom: none; padding-bottom: 0; }
+        .intro-feature:first-child { padding-top: 0; }
+        .intro-feature-icon { font-size: 1.1rem; }
+
+        .intro-feature-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Results */
+        .results-container { display: none; }
+
+        .result-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 48px 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .section-label {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .score-label {
+            width: 130px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.78rem;
+            text-align: right;
+        }
+
+        .score-bar-bg {
+            flex: 1;
+            height: 6px;
+            background: var(--border-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .benefit-statements {
+            margin-top: 28px;
+        }
+
+        .benefit-statement {
+            display: flex;
+            gap: 12px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .benefit-statement:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .benefit-emoji {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            padding-top: 1px;
+        }
+
+        .benefit-type {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 4px;
+        }
+
+        .benefit-text {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .result-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 36px 0;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .result-emoji-display {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .result-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            color: var(--teal);
+            letter-spacing: -0.5px;
+        }
+
+        .result-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .fit-indicator {
+            border: 1px solid var(--teal-border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-top: 36px;
+            background: var(--teal-bg);
+        }
+
+        .fit-indicator h3 {
+            font-family: 'Sora', sans-serif;
+            color: var(--teal);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .fit-indicator p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .cta-section {
+            background: var(--teal-bg);
+            border: 1px solid var(--teal-border);
+            border-radius: 10px;
+            padding: 32px;
+            margin-top: 32px;
+            text-align: left;
+        }
+
+        .cta-section h3 {
+            font-family: 'Sora', sans-serif;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .cta-section .btn { margin-top: 0; }
+
+        .btn-restart {
+            font-family: 'Sora', sans-serif;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 24px;
+        }
+
+        .btn-restart:hover {
+            background: var(--bg-subtle);
+            border-color: #d0d5da;
+            color: var(--text-secondary);
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tagline p {
+            font-family: 'Sora', sans-serif;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 40px 18px; }
+            .header h1 { font-size: 1.75rem; }
+            .quiz-card { padding: 28px 22px; }
+            .question { font-size: 1.05rem; }
+            .result-card { padding: 32px 22px; }
+            .cta-section { padding: 24px; }
+            .score-label { width: 110px; font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Active Edge Health & Performance</div>
+            <h1>How Do You Run?  Create Your Profile</h1>
+            <p>Discover if our Applied Running Drills & Conditioning sessions are right for you</p>
+        </div>
+        <!-- Intro Screen -->
+        <div id="intro" class="quiz-card intro-screen">
+            <h2>Ready to explore how you run?</h2>
+            <p>This quick quiz will help you discover your running form and how running-specific movement, conditioning and plyometrics can compliment your approach.</p>
+            <div class="intro-features">
+                <div class="intro-feature">
+                    <span class="intro-feature-icon">⏱️</span>
+                    <span class="intro-feature-text">Takes about 2 minutes</span>
+                </div>
+                <div class="intro-feature">
+                    <span class="intro-feature-icon">🎯</span>
+                    <span class="intro-feature-text">6 questions about your running</span>
+                </div>
+                <div class="intro-feature">
+                    <span class="intro-feature-icon">💡</span>
+                    <span class="intro-feature-text">No right or wrong answers</span>
+                </div>
+            </div>
+            <button class="btn" onclick="startQuiz()">Let's Find Out →</button>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz" class="quiz-card" style="display: none;">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+                <div class="progress-text" id="progress-text">Question 1 of 6</div>
+            </div>
+            <div class="question-number" id="question-number">QUESTION 1</div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Continue →</button>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="results-container">
+            <div class="result-card">
+                <!-- 1. Result type -->
+                <div class="result-header">
+                    <div class="result-emoji-display" id="result-emoji"></div>
+                    <h2 class="result-title" id="result-title"></h2>
+                </div>
+                <p class="result-description" id="result-description"></p>
+
+                <!-- 2. Fit indicator -->
+                <div class="fit-indicator" id="fit-indicator">
+                    <h3 id="fit-title"></h3>
+                    <p id="fit-text"></p>
+                </div>
+
+                <div class="result-divider"></div>
+
+                <!-- 3. Profile bars + benefit statements -->
+                <div>
+                    <div class="section-label">Your Runner Profile</div>
+                    <div id="score-breakdown"></div>
+                    <div class="benefit-statements" id="benefit-statements"></div>
+                </div>
+
+                <!-- 4. CTA -->
+                <div class="cta-section" style="margin-top: 36px;">
+                    <h3 id="cta-title"></h3>
+                    <p id="cta-text"></p>
+                    <a href="https://www.tixtree.com/e/coach-led-running-drills-70beef839aa7" class="btn" target="_blank">Book a Session</a>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="btn-restart" onclick="restartQuiz()">↻ Take Quiz Again</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tagline">
+            <p>There is no ideal stride to chase. There is only the ability to adapt.</p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "How aware are you of how your body moves when you run?",
+                options: [
+                    { text: "Very — I'm always noticing how different parts of my body are working", traits: { curious: 3, experimenter: 1 } },
+                    { text: "Somewhat — I pay attention when something doesn't feel right", traits: { evidence: 2, cautious: 2 } },
+                    { text: "Not really — I just run and don't think about it much", traits: { open: 3, patient: 1 } },
+                    { text: "I'd like to be more aware but wouldn't know what to look for", traits: { curious: 2, evidence: 2 } },
+                    { text: "It depends — some days I'm tuned in, other days I just zone out and enjoy it", traits: { adaptable: 2, open: 2 } }
+                ]
+            },
+            {
+                question: "How do you feel about the idea that there's 'one correct way' to run?",
+                options: [
+                    { text: "Sceptical – I think it probably depends on the individual", traits: { adaptable: 3, open: 2 } },
+                    { text: "I'd want to see the evidence before accepting or rejecting it", traits: { evidence: 3, curious: 1 } },
+                    { text: "Interesting to consider, but I'd rather find what works for me", traits: { experimenter: 2, adaptable: 2 } },
+                    { text: "I think there probably is an ideal form – I'd like to get as close to it as possible", traits: { cautious: 3, evidence: 1 } },
+                    { text: "Open to learning, but not hung up on matching any ideal", traits: { open: 3, patient: 1 } }
+                ]
+            },
+            {
+                question: "If a coach suggested trying a movement drill that felt awkward at first, you would...",
+                options: [
+                    { text: "Be curious about why it feels awkward and what it might develop", traits: { curious: 3, experimenter: 1 } },
+                    { text: "Ask what the research says about its benefits", traits: { evidence: 3 } },
+                    { text: "Give it a proper go over several sessions to see what happens", traits: { experimenter: 2, patient: 2 } },
+                    { text: "Feel concerned the awkwardness might mean I'm doing it wrong or risking injury", traits: { cautious: 3 } },
+                    { text: "Trust the process and stay open to the experience", traits: { open: 3, patient: 1 } }
+                ]
+            },
+            {
+                question: "What matters more to you in training: how it looks or what it achieves?",
+                options: [
+                    { text: "Definitely what it achieves – aesthetics are secondary", traits: { adaptable: 3, evidence: 1 } },
+                    { text: "I want to understand WHY something works, not just that it does", traits: { curious: 2, evidence: 2 } },
+                    { text: "I care about function – if my body can handle the demands, that's success", traits: { adaptable: 2, patient: 2 } },
+                    { text: "Both matter – good form probably prevents injury and looks efficient", traits: { cautious: 2, evidence: 2 } },
+                    { text: "I'm more interested in the experience than measuring outcomes", traits: { open: 3, experimenter: 1 } }
+                ]
+            },
+            {
+                question: "When you feel a new niggle or twinge during a run, your first thought is...",
+                options: [
+                    { text: "Interesting – I wonder what's happening there and what it needs", traits: { curious: 3, open: 1 } },
+                    { text: "Time to research what this could be and how to address it", traits: { evidence: 3, curious: 1 } },
+                    { text: "Let me try some different things and see if it settles", traits: { experimenter: 3, adaptable: 1 } },
+                    { text: "I should probably stop – better safe than sorry, it could be an injury starting", traits: { cautious: 3, patient: 1 } },
+                    { text: "Bodies have off days – I'll give it time and see how it develops", traits: { patient: 3, open: 1 } }
+                ]
+            },
+            {
+                question: "Which statement resonates most with you?",
+                options: [
+                    { text: "I want tools and context, not rigid rules about how I 'should' run", traits: { evidence: 2, adaptable: 2 } },
+                    { text: "I'm interested in understanding my body's responses, not following templates", traits: { curious: 3, open: 1 } },
+                    { text: "I believe sustainable capacity matters more than quick fixes", traits: { patient: 3, adaptable: 1 } },
+                    { text: "I want to know I'm doing things correctly so I don't get hurt", traits: { cautious: 3, evidence: 1 } },
+                    { text: "I just want to explore what my body can do without pressure", traits: { open: 3, experimenter: 1 } }
+                ]
+            }
+        ];
+
+        const typeData = {
+            curious: {
+                emoji: "🤔",
+                label: "Curious",
+                title: "The Curious Runner",
+                description: "You tend to be interested in how you move and want to understand your body's responses to different demands. Rather than just following templates, you're drawn to knowing the 'why' behind your training.",
+                benefit: "Developing body awareness and understanding the 'why' behind movement — each session provides context for every drill, helping you build a deeper understanding of how your body organises itself during running.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "Each session starts with the 'why' — what we're practising and what it develops. You'd build a deeper understanding of how your body organises movement during running, from ground contact through leg recovery. Rather than being told to run a certain way, you'd develop awareness of the movement options available to you.",
+                ctaTitle: "Ready to understand how you move?",
+                ctaText: "Our Applied Running Drills & Conditioning sessions give you the context and structured exploration your curiosity thrives on."
+            },
+            evidence: {
+                emoji: "🔬",
+                label: "Evidence-Seeker",
+                title: "The Evidence-Seeking Runner",
+                description: "You tend to value training informed by current research rather than outdated dogma. You're drawn to tools and context backed by science, not arbitrary rules about how you 'should' run.",
+                benefit: "Training grounded in current research — understanding the science of tissue capacity and movement variability, with clear reasoning behind every drill and exercise.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "Every drill and exercise is grounded in current research on movement variability, tissue tolerance, and how running efficiency actually emerges. You'd understand the evidence behind why we develop coordination through varied practice rather than prescribing a single 'correct' technique.",
+                ctaTitle: "Ready for evidence-informed training?",
+                ctaText: "Our sessions are built on current research — no outdated dogma, just purposeful practice with clear reasoning behind every element."
+            },
+            experimenter: {
+                emoji: "🧪",
+                label: "Experimenter",
+                title: "The Willing Experimenter",
+                description: "You tend to be open to trying different movement patterns and seeing what works for your body, rather than forcing yourself into someone else's ideal. You're drawn to treating training as exploration.",
+                benefit: "Expanding your movement toolkit — exploring different coordination strategies, limb positions, and timing patterns that give your body more options to draw from when running.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "You'd explore a wide range of movement patterns — different limb positions, timing strategies, and coordination challenges — giving your body more options to draw from. When fatigue, terrain, or pace changes the demands, you'd have a bigger movement toolkit to adapt with.",
+                ctaTitle: "Ready to expand your movement toolkit?",
+                ctaText: "More movement options mean better adaptation. Our sessions give you the variety your experimental approach thrives on."
+            },
+            adaptable: {
+                emoji: "📊",
+                label: "Adaptable",
+                title: "The Adaptability-Focused Runner",
+                description: "You tend to focus on what works rather than what looks right. You're drawn to the idea that efficiency comes from tissue capacity and movement choice, not from matching a textbook stride.",
+                benefit: "Building functional capacity and tissue tolerance that translates directly to handling varied running demands — from changes in pace and terrain to managing fatigue.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "You'd build the functional tissue capacity that underpins real-world running performance. Plyometrics expose tendons and muscles to faster rates of force development, while drills develop coordination and ground contact control across varied demands.",
+                ctaTitle: "Ready to build functional capacity?",
+                ctaText: "Deliberate, progressive loading that builds the tissue tolerance and movement adaptability your running demands."
+            },
+            patient: {
+                emoji: "⏱️",
+                label: "Patient",
+                title: "The Patient Progressor",
+                description: "You tend to recognise that adaptation takes time and consistent exposure. You're drawn to sustainable approaches rather than quick fixes, and you value the long game.",
+                benefit: "Progressive, structured exposure that builds capacity week on week — sustainable adaptation through consistent practice rather than chasing quick fixes.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "These sessions are structured for progressive exposure that builds capacity week on week. Consistent attendance lets your tissues adapt to increasing demands at a sustainable rate. Over time, runners typically notice improved comfort at different speeds and greater confidence under fatigue.",
+                ctaTitle: "Ready for sustainable progression?",
+                ctaText: "Structured weekly sessions designed for the long game. Adaptation comes from consistent exposure, and your patience is the key ingredient."
+            },
+            open: {
+                emoji: "💭",
+                label: "Open Mindset",
+                title: "The Open Mindset Runner",
+                description: "You tend not to feel the need to run a certain way or change anything specific. You're drawn to simply exploring what your body can do, without pressure or preconceptions.",
+                benefit: "A pressure-free environment to explore movement without needing to 'fix' anything — structured experiences that naturally develop coordination and capacity without overthinking.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "You'd get a supportive, pressure-free environment to explore what your body can do. There's no ideal form to chase and no expectation to change how you run. Sessions provide structured movement experiences that naturally develop coordination and capacity — without needing to overthink it.",
+                ctaTitle: "Ready to explore without pressure?",
+                ctaText: "No pressure, no perfect form to chase. Just clarity on what you're practising and space to explore what your body can do."
+            },
+            cautious: {
+                emoji: "🛡️",
+                label: "Careful",
+                title: "The Careful Runner",
+                description: "You tend to pay close attention to how your body feels and want to make sure you're approaching things correctly. You're drawn to safety and injury prevention, and prefer to err on the side of caution.",
+                benefit: "Building confidence through controlled, progressive loading in a safe, coach-led environment — developing the tissue tolerance that often reduces injury risk more than avoiding movement does.",
+                fitTitle: "What you'd get most from these sessions",
+                fitText: "Many niggles and worries come from tissues that haven't been progressively exposed to varied demands. These sessions give you a safe, coach-led environment to gradually build the tissue tolerance your body needs. Progressive loading through controlled practice often reduces injury risk more effectively than avoiding movement.",
+                ctaTitle: "Ready to build confidence in your body?",
+                ctaText: "What if the path to feeling safer in your running was through controlled exposure to more movement variety? Our sessions help you build tissue tolerance progressively — in a structured, supportive environment."
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { curious: 0, evidence: 0, experimenter: 0, adaptable: 0, patient: 0, open: 0, cautious: 0 };
+        let selectedOption = null;
+
+        function startQuiz() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('question-number').textContent = `QUESTION ${currentQuestion + 1}`;
+            document.getElementById('progress').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+            document.getElementById('progress-text').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            q.options.forEach((opt, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `
+                    <span class="option-letter">${letters[index]}</span>
+                    <span class="option-text">${opt.text}</span>
+                `;
+                div.onclick = () => selectOption(index);
+                optionsContainer.appendChild(div);
+            });
+
+            selectedOption = null;
+            document.getElementById('next-btn').disabled = true;
+        }
+
+        function selectOption(index) {
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+            });
+            selectedOption = index;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) return;
+
+            const traits = questions[currentQuestion].options[selectedOption].traits;
+            for (const [trait, value] of Object.entries(traits)) {
+                scores[trait] += value;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+
+            // Sort scores highest first
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const topType = sorted[0];
+            const secondType = sorted[1];
+
+            const top = typeData[topType[0]];
+            const second = typeData[secondType[0]];
+
+            // Merge if top two are close (within 2 points) and second scored meaningfully
+            const isMerged = (topType[1] - secondType[1]) <= 2 && secondType[1] >= 3;
+
+            let emoji, title, description;
+
+            if (isMerged) {
+                emoji = top.emoji;
+                title = `The ${top.label}-${second.label} Runner`;
+                // Combine first sentences from each description
+                const topFirst = top.description.split('. ')[0];
+                const secondFirst = second.description.split('. ')[0].replace(/^You tend to /, 'you also tend to ');
+                description = `Your results suggest a blend of two strong tendencies. ${topFirst}, and ${secondFirst}.`;
+            } else {
+                emoji = top.emoji;
+                title = top.title;
+                description = top.description;
+            }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-description').textContent = description;
+
+            // Fit — use primary type, or blend
+            if (isMerged) {
+                document.getElementById('fit-title').textContent = "What you'd get most from these sessions";
+                document.getElementById('fit-text').textContent = top.fitText;
+            } else {
+                document.getElementById('fit-title').textContent = top.fitTitle;
+                document.getElementById('fit-text').textContent = top.fitText;
+            }
+
+            document.getElementById('cta-title').textContent = top.ctaTitle;
+            document.getElementById('cta-text').textContent = top.ctaText;
+
+            // Render profile bars (sorted highest first)
+            const breakdown = document.getElementById('score-breakdown');
+            breakdown.innerHTML = '';
+
+            const maxPossible = 12;
+            const barColors = {
+                curious: '#d97706',
+                evidence: '#2563eb',
+                experimenter: '#0d9488',
+                adaptable: '#7c3aed',
+                patient: '#db2777',
+                open: '#0891b2',
+                cautious: '#dc2626'
+            };
+
+            for (const [type, score] of sorted) {
+                const percentage = Math.min((score / maxPossible) * 100, 100);
+                const item = document.createElement('div');
+                item.className = 'score-item';
+                item.innerHTML = `
+                    <span class="score-label">${typeData[type].emoji} ${typeData[type].label}</span>
+                    <div class="score-bar-bg">
+                        <div class="score-bar-fill" style="width: ${percentage}%; background: ${barColors[type]}"></div>
+                    </div>
+                `;
+                breakdown.appendChild(item);
+            }
+
+            // Render top two benefit statements
+            const benefitsContainer = document.getElementById('benefit-statements');
+            benefitsContainer.innerHTML = '';
+
+            sorted.slice(0, 2).forEach(([type]) => {
+                const data = typeData[type];
+                const el = document.createElement('div');
+                el.className = 'benefit-statement';
+                el.innerHTML = `
+                    <span class="benefit-emoji">${data.emoji}</span>
+                    <div>
+                        <div class="benefit-type">${data.label}</div>
+                        <div class="benefit-text">${data.benefit}</div>
+                    </div>
+                `;
+                benefitsContainer.appendChild(el);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = { curious: 0, evidence: 0, experimenter: 0, adaptable: 0, patient: 0, open: 0, cautious: 0 };
+            selectedOption = null;
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
